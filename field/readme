@@ -33,6 +33,7 @@ https://solid.jlab.org/cgi-bin/public/ShowDocument?docid=62
 == 2D field map list ==
 Made by using Poisson Superfish unless mentioned otherwise
 
+solenoid_CLEOv12, unmodified CLEO2 iron, then adding upstream_plug and endcap nose,using POSSION, by Zhiwen Zhao
 solenoid_CLEOv10, unmodified CLEO2 iron,using POSSION, by Zhiwen Zhao
 solenoid_CLEOv9, longer endcap than CLEOv8,using POSSION, by Zhiwen Zhao 
 solenoid_CLEOv8, SoLID CLEO2 magnet map,using POSSION, by Zhiwen Zhao 
