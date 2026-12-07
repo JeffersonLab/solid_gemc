@@ -1,6 +1,6 @@
 # solid_JPsi_LH2_lite_full.gcard
 
-SoLID lite J/psi setup on LH2: CLEO solenoid without endcap (`nomod`), CLEOv10 field map, large-angle (LA) and forward-angle (FA) GEM, EC, scintillator pad detector (SPD), forward MRPC, and the light gas Cherenkov in `hgc_moved_ext` with the `4seg2sec` variation (sectors 4,5,11,12,19,20,26,27 only).
+SoLID lite J/psi setup on LH2: CLEO solenoid without endcap (`CLEOv10`), CLEOv10 field map, large-angle (LA) and forward-angle (FA) GEM, EC, scintillator pad detector (SPD), forward MRPC, and the light gas Cherenkov in `hgc_moved_ext` with the `4seg2sec` variation (sectors 4,5,11,12,19,20,26,27 only).
 
 ![lite setup with boundaries](solid_JPsi_LH2_lite_full_outline.png)
 
@@ -14,7 +14,7 @@ Run it from this dir (gemc finds `../geometry` and `../field` relative to the ru
 
 | system | geometry dir | variation |
 |---|---|---|
-| solenoid yoke | `magnet_moved/solid_solenoid` | nomod |
+| solenoid yoke | `magnet_moved/solid_solenoid` | CLEOv10 |
 | solenoid coil and cryostat | `magnet_moved/solid_solenoid_cryo` | Original |
 | EC LA, EC FA | `ec_segmented_separated/solid_SIDIS_ec_{largeangle,forwardangle}` | Original |
 | light gas Cherenkov | `hgc_moved_ext/solid_SIDIS_hgc` | 4seg2sec |

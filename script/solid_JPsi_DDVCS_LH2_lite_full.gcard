@@ -1,6 +1,6 @@
 <gcard>
 
-<detector name="../geometry/magnet_moved/solid_solenoid" factory="TEXT" variation="nomod"/>
+<detector name="../geometry/magnet_moved/solid_solenoid" factory="TEXT" variation="CLEOv10"/>
 <detector name="../geometry/magnet_moved/solid_solenoid_cryo" factory="TEXT" variation="Original"/>
 <detector name="../geometry/ec_segmented_separated/solid_SIDIS_ec_largeangle" factory="TEXT" variation="Original"/>
 <detector name="../geometry/ec_segmented_separated/solid_SIDIS_ec_forwardangle" factory="TEXT" variation="Original"/>
