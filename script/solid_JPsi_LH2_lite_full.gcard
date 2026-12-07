@@ -1,10 +1,10 @@
 <gcard>
 
-<detector name="../geometry/magnet_moved/solid_solenoid" factory="TEXT" variation="nomod"/>
+<detector name="../geometry/magnet_moved/solid_solenoid" factory="TEXT" variation="CLEOv10"/>
 <detector name="../geometry/magnet_moved/solid_solenoid_cryo" factory="TEXT" variation="Original"/>
 <detector name="../geometry/ec_segmented_separated/solid_SIDIS_ec_largeangle" factory="TEXT" variation="Original"/>
 <detector name="../geometry/ec_segmented_separated/solid_SIDIS_ec_forwardangle" factory="TEXT" variation="Original"/>
-<detector name="../geometry/hgc_moved_ext/solid_SIDIS_hgc" factory="TEXT" variation="4seg2sec"/>
+<detector name="../geometry/hgc_moved_ext/solid_SIDIS_hgc" factory="TEXT" variation="Original"/>
 <detector name="../geometry/mrpc_moved/solid_SIDIS_mrpc_forwardangle" factory="TEXT" variation="Original"/>
 <detector name="../geometry/spd_moved/solid_SIDIS_spd_forwardangle" factory="TEXT" variation="Original"/>
 <detector name="../geometry/spd_moved/solid_SIDIS_spd_largeangle" factory="TEXT" variation="Original"/>

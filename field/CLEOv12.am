@@ -1,0 +1,216 @@
+SoLID CLEO-II version 12
+;Unmodified CLEO2 iron (barrel yoke, slab spacers, coil collars), then adding the upstream half plug (Region 14),
+;the correction coil (Region 16, zeroes Bz at R=0 z=-350) and the endcap nose G271 (Region 17, balances the coil force).
+;No endcap donut or back plates, so field leaks downstream (log.md 2026-10-15). Aluminum corrector ring and stainless
+;cryostat are non-magnetic. Created 2026-10-15 from CLEOv11; dated changes are in the region comments.
+;Coil turns: 1282 total, 3 pieces: 2*166-left 2*309-center, 2*166 right
+;Coil Current   3266
+;
+&reg kprob=	0	,           	; Declares a POISSON problem
+
+icylin=1,               ; Cylindrical symmetry
+ienergy=1,              ; Calculate the full energy
+xjfact= 1.0             ; The current multiplicative factor
+dx=1.0,                 ; Mesh interval 0.3 originally
+rhogam=0.02,            ; relaxation parameter (2026-10-31: 0.08, the POISSON default, stalled on the saturated CLEOv11 bridge; 0.02 converges, same results). Was 1e-6 (from CLEO_E_03): left saturated steel unconverged (see log.md 2026-10-14)
+;mode=-1                ; Use fixed gamma for material 2
+mode=0                  ; Use variable gamma for material 2
+
+; R line regions, array form because the xreg1..xreg8 names stop at 8.
+; XREG starts at index 1 but KREG at index 0, so KREG gets a leading 1 (x = 0).
+; 38.5-40.5 at 0.1 cm for the corrector ring and the coil inner edge, 0.5 cm from 36 to 56
+xreg =    36., 38.5, 40.5, 56., 80., 120., 150., 156., 190., 320., 400.,
+kreg = 1, 19,  24,   44,   75,  87,  127,  187,  247,  315,  445,  485,
+kmax = 510,
+
+
+nbsup=0,                ; Dirichlet boundary condition on upper edge
+nbslf=0,                ; Dirichlet boundary condition on left edge
+nbsrt=0,                ; Dirichlet boundary condition on right edge
+nbslo=0,                ; Dirichlet boundary condition on bottom
+ibound=0 &
+
+;Hall      Region  1
+&po y= -500. ,x=  0.  &
+&po y=  700. ,x=  0.  &
+&po y=  700. ,x=500.  &
+&po y= -500. ,x=500.  &
+&po y= -500. ,x=  0.  &
+
+; Upstream coil Inner Region 2
+&reg    mat=1,   cur=542156.0 &
+&po y=-173.80,  x=152.30  &
+&po y= -85.50,  x=152.30  &
+&po y= -85.50,  x=152.70  &
+&po y=-173.80,  x=152.70  &
+&po y=-173.80,  x=152.30  &
+
+; Central coil Inner Region 3
+&reg    mat=1,   cur=1009194.0 &
+&po y= -85.50,  x=152.30  &
+&po y=  85.50,  x=152.30  &
+&po y=  85.50,  x=152.70  &
+&po y= -85.50,  x=152.70  &
+&po y= -85.50,  x=152.30  &
+
+; Downstream coil Inner Region 4
+&reg    mat=1,   cur=542156.0 &
+&po y= 173.80,  x=152.30  &
+&po y=  85.50,  x=152.30  &
+&po y=  85.50,  x=152.70  &
+&po y= 173.80,  x=152.70  &
+&po y= 173.80,  x=152.30  &
+
+; Upstream coil Outer Region 5
+&reg    mat=1,   cur=542156.0 &
+&po y=-173.80,  x=153.90  &
+&po y= -85.50,  x=153.90  &
+&po y= -85.50,  x=154.30  &
+&po y=-173.80,  x=154.30  &
+&po y=-173.80,  x=153.90  &
+
+; Central coil Outer Region 6
+&reg    mat=1,   cur=1009194.0 &
+&po y= -85.50,  x=153.90  &
+&po y=  85.50,  x=153.90  &
+&po y=  85.50,  x=154.30  &
+&po y= -85.50,  x=154.30  &
+&po y= -85.50,  x=153.90  &
+
+; Downstream coil Outer Region 7
+&reg    mat=1,   cur=542156.0 &
+&po y= 173.80,  x=153.90  &
+&po y=  85.50,  x=153.90  &
+&po y=  85.50,  x=154.30  &
+&po y= 173.80,  x=154.30  &
+&po y= 173.80,  x=153.90  &
+
+; Barrel yoke Inner Region 8
+&reg    mat=2  &
+&po y=-266.50,  x=212.60  &
+&po y=-266.50,  x=177.90  &
+&po y=-189.00,  x=177.90  &
+&po y=-189.00,  x=176.60  &
+&po y= 189.00,  x=176.60  &
+&po y= 189.00,  x=177.90  &
+&po y= 266.50,  x=177.90  &
+&po y= 266.50,  x=212.60  &
+&po y=-266.50,  x=212.60  &
+
+; Barrel yoke Outer Region 9
+&reg    mat=2  &
+&po y=-266.50,  x=221.50  &
+&po y= 266.50,  x=221.50  &
+&po y= 266.50,  x=257.50  &
+&po y=-266.50,  x=257.50  &
+&po y=-266.50,  x=221.50  &
+
+; Slab spacer Upstream Region 10 - they cover about 90% of the circumference, compensated here by the width 34cm->30.6cm
+&reg    mat=2  &
+&po y=-266.50,  x=212.60  &
+&po y=-266.50,  x=221.50  &
+&po y=-235.90,  x=221.50  &
+&po y=-235.90,  x=212.60  &
+&po y=-266.50,  x=212.60  &
+
+; Slab spacer Downstream Region 11 - they cover about 90% of the circumference, compensated here by the width 34cm->30.6cm
+&reg    mat=2  &
+&po y= 235.90,  x=212.60  &
+&po y= 235.90,  x=221.50  &
+&po y= 266.50,  x=221.50  &
+&po y= 266.50,  x=212.60  &
+&po y= 235.90,  x=212.60  &
+
+; Coil collar Upstream Region 12
+&reg    mat=2  &
+&po y=-266.50,  x=144.00  &
+&po y=-189.00,  x=144.00  &
+&po y=-189.00,  x=177.90  &
+&po y=-266.50,  x=177.90  &
+&po y=-266.50,  x=144.00  &
+
+; Coil collar Downstream Region 13
+&reg    mat=2  &
+&po y=189.00,  x=144.00  &
+&po y=266.50,  x=144.00  &
+&po y=266.50,  x=177.90  &
+&po y=189.00,  x=177.90  &
+&po y=189.00,  x=144.00  &
+
+; Upstream plug Region 14 - bore opens 25 deg from z=-350 (R = (z+350)*tan25)
+; design OR 144.145, z -266.7: snapped to collar IR 144.0 and z -266.5 for meshing
+; half plug (2026-10-14): downstream face moved from z -214.25 to -240.375
+&reg    mat=2  &
+&po y=-266.50,  x= 38.937  &
+&po y=-240.375,  x= 51.119  &
+&po y=-240.375,  x=144.000  &
+&po y=-266.50,  x=144.000  &
+&po y=-266.50,  x= 38.937  &
+
+; Corrector ring Region 15 - ALUMINUM support under the coil (non-magnetic: mat=1, no current), deltaR 0.635
+; IR 38.937 = 25 deg cone at z -266.5 (= plug bore corner), so it does not block 25 deg
+; z -286.5 to -266.5, same length as the coil. A steel ring here distorted the coil field (log.md 2026-10-15)
+&reg    mat=1,   cur=0.0 &
+&po y=-286.50,  x= 38.937  &
+&po y=-266.50,  x= 38.937  &
+&po y=-266.50,  x= 39.572  &
+&po y=-286.50,  x= 39.572  &
+&po y=-286.50,  x= 38.937  &
+
+; Correction coil Region 16 - shape R6: IR 40, OR 47.5, z -286.5 to -266.5 (20 cm long, 150 cm^2), air cooled
+; cur = -16166 A (J 107.8 A/cm^2, ~1.2 kW, air cooled): zeroes Bz at (R=0, z=-350). From the -2.521 G/kAt slope
+; and the G260/G280 scan maps at -16151 A (2026-10-30). Opposite to the main coil.
+&reg    mat=1,   cur=-16166.0 &
+&po y=-286.50,  x= 40.000  &
+&po y=-266.50,  x= 40.000  &
+&po y=-266.50,  x= 47.500  &
+&po y=-286.50,  x= 47.500  &
+&po y=-286.50,  x= 40.000  &
+
+; Endcap Nose Region 17 - G271 (2026-10-30): solid z 189.2 to 271, outer r 60, bore r 20 to z 222.72 then 2 deg from z=-350; 6.4 t
+; balances the coil (scan fscan60: G260 -4.9 t, G280 +3.6 t)
+&reg    mat=2  &
+&po y=  271.00,  x=  60.00  &
+&po y=  271.00,  x=  21.69  &
+&po y=  222.72,  x=  20.00  &
+&po y=  189.20,  x=  20.00  &
+&po y=  189.20,  x=  60.00  &
+&po y=  210.00,  x=  60.00  &
+&po y=  271.00,  x=  60.00  &
+
+;Cryostat (2026-11-12, user): CLEO magnet page (userweb.jlab.org/~gen/jlab12gev/cleo_mag/): stainless steel, length 378 cm,
+;  IR 144, OR 175, walls 1.0 cm inner, 1.2 cm outer, 2.0 cm ends. Austenitic stainless is non-magnetic, so each wall is
+;  mat=1, cur=0 (same as air: no effect on the field). Listed last so the region numbers before it are unchanged;
+;  walls only (vacuum inside), so they don't override the coil. The ends touch the collars at |z| 189.
+
+; Cryostat inner shell Region 18 - stainless steel (non-magnetic: mat=1, no current), 1.0 cm wall
+&reg    mat=1,   cur=0.0 &
+&po y= -189.00,  x= 144.00  &
+&po y=  189.00,  x= 144.00  &
+&po y=  189.00,  x= 145.00  &
+&po y= -189.00,  x= 145.00  &
+&po y= -189.00,  x= 144.00  &
+
+; Cryostat outer shell Region 19 - stainless steel (non-magnetic: mat=1, no current), 1.2 cm wall
+&reg    mat=1,   cur=0.0 &
+&po y= -189.00,  x= 173.80  &
+&po y=  189.00,  x= 173.80  &
+&po y=  189.00,  x= 175.00  &
+&po y= -189.00,  x= 175.00  &
+&po y= -189.00,  x= 173.80  &
+
+; Cryostat upstream end Region 20 - stainless steel (non-magnetic: mat=1, no current), 2.0 cm wall
+&reg    mat=1,   cur=0.0 &
+&po y= -189.00,  x= 145.00  &
+&po y= -187.00,  x= 145.00  &
+&po y= -187.00,  x= 173.80  &
+&po y= -189.00,  x= 173.80  &
+&po y= -189.00,  x= 145.00  &
+
+; Cryostat downstream end Region 21 - stainless steel (non-magnetic: mat=1, no current), 2.0 cm wall
+&reg    mat=1,   cur=0.0 &
+&po y=  187.00,  x= 145.00  &
+&po y=  189.00,  x= 145.00  &
+&po y=  189.00,  x= 173.80  &
+&po y=  187.00,  x= 173.80  &
+&po y=  187.00,  x= 145.00  &
