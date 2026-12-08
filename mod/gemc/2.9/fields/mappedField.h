@@ -116,6 +116,7 @@ public:
 	double sinBeta, cosBeta;
 	double sinGamma, cosGamma;
 	void RotateField( double *Bfield) const;
+	void RotatePointToMap( double *p) const;   ///< lab point (already displaced) -> map frame
 
 	// we want to rotate the field (axes), not the point
 	// so each rotation is the inverse of the point rotation

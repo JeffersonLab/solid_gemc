@@ -7,6 +7,9 @@ add some features to gemc
 3. add link io to api/perl for perl script backward compatibility
 4. modify src/dmesg_init.cc,gui/src/docs/particles_color.h,utilities/graph.cc,utilities/graph.h to fix particle colors
 5. add perl/VectorReal_mine.pm
+6. modify fields/mappedField.cc,fields/mappedField.h so ROTATE_FIELDMAP rotates the field map region, not only the field vector:
+   the lookup point (after DISPLACE_FIELDMAP) is rotated into the map frame by the inverse rotation (RotatePointToMap),
+   B_lab(x) = R * B_map( R^-1 * (x - displacement) ). Before, the map stayed a lab-aligned box (2026-12-08)
 
 old files are kept as *_bak
 
