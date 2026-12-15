@@ -9,6 +9,9 @@
 #include "CLHEP/Vector/ThreeVector.h"
 #include "G4Trap.hh"
 #include "G4Box.hh"
+#include "G4IntersectionSolid.hh"
+#include "G4SystemOfUnits.hh"
+#include <cmath>
 
 
 // CLHEP units
@@ -50,42 +53,19 @@ static uRgrooveConstants initializeuRgrooveConstants(int runno, string digiVaria
 	 data.clear(); calib->GetCalib(data,uRgroove.database);
 	 // all dimensions are in mm
 	 */
-	// HallC2026 compact uRGroove: 10.24 cm active width and 0.2 mm pitch.
-	// The legacy chamber-count array is not used by the local HallC2026 numbering,
-	// but keep it internally consistent with the per-layer strip count.
-	urgrooveC.number_strip_chamber[0] = 512;
-	urgrooveC.number_strip_chamber[1] = 512;
-	urgrooveC.number_strip_chamber[2] = 512;
-	
-	urgrooveC.number_of_strip = 512; // strips per U/V readout layer
-	urgrooveC.stripU_stereo_angle = -10 ; // angle between strip and trapezoid base in degree
-	urgrooveC.stripU_pitch = 0.2;  // mm, uRGroove readout pitch: 200 um
-
-	// uRGroove groove top width: 70 um = 0.07 mm
-	urgrooveC.stripU_width[0] = 0.07;
-	urgrooveC.stripU_width[1] = 0.07;
-	urgrooveC.stripU_width[2] = 0.07;
-	urgrooveC.stripU_width[3] = 0.07;
-
-	urgrooveC.stripU_width_proto[0] = 0.07;
-	urgrooveC.stripU_width_proto[1] = 0.07;
-	urgrooveC.stripU_width_proto[2] = 0.07;
-	urgrooveC.stripU_width_proto[3] = 0.07;
-
-	urgrooveC.stripV_stereo_angle = 10 ; // angle between strip and trapezoid base in degree
-	urgrooveC.stripV_pitch = 0.2;  // mm, uRGroove readout pitch: 200 um
-
-	urgrooveC.stripV_width[0] = 0.07;
-	urgrooveC.stripV_width[1] = 0.07;
-	urgrooveC.stripV_width[2] = 0.07;
-	urgrooveC.stripV_width[3] = 0.07;
-
-	urgrooveC.stripV_width_proto[0] = 0.07;
-	urgrooveC.stripV_width_proto[1] = 0.07;
-	urgrooveC.stripV_width_proto[2] = 0.07;
-	urgrooveC.stripV_width_proto[3] = 0.07;
-	
-	urgrooveC.w_i=25; //ionization potential assumed to be 25 eV
+	// Compact readout; angles are set per sensitive solid in processID.
+    for (int i=0;i<3;++i) urgrooveC.number_strip_chamber[i]=256;
+    urgrooveC.number_of_strip=256;
+    urgrooveC.stripU_stereo_angle=-90;
+    urgrooveC.stripV_stereo_angle=0;
+    urgrooveC.stripU_pitch=urgrooveC.stripV_pitch=0.4;
+    for (int i=0;i<4;++i) {
+        urgrooveC.stripU_width[i]=urgrooveC.stripV_width[i]=0.2;
+        urgrooveC.stripU_width_proto[i]=urgrooveC.stripV_width_proto[i]=0.2;
+    }
+    urgrooveC.fano=0.18;
+    urgrooveC.threshold_fC=0.0;
+    urgrooveC.w_i=25; //ionization potential assumed to be 25 eV
 	urgrooveC.sigma_td= 0.5;         // effective value to take into account transverse diffusion + charge dispersion
 	urgrooveC.nb_sigma = 5;            // Number of sigma to study around the closest strip
 	urgrooveC.gain =1E4;
@@ -114,12 +94,15 @@ map<string, double>uRgroove_HitProcess :: integrateDgt(MHit* aHit, int hitn)
         dgtz["layer"]     = identity[3].id;
         dgtz["component"] = identity[4].id;	
 	
-    if(identity[4].id ==-15000){
-    	dgtz["ADC_ADC"]  = 0;
-    	dgtz["ADC_time"] = 0;
-    }else{
-    	dgtz["ADC_ADC"]  = (1.0*(int) (uRgrooveC.gain*1e6*tInfos.eTot/uRgrooveC.w_i));
-    	dgtz["ADC_time"] = identity[4].time;
+    // Assumes GEMC applies id_sharing to tInfos.eTot before integration.
+    const double electrons = uRgrooveC.gain*tInfos.eTot/eV/uRgrooveC.w_i;
+    const double charge_fC = electrons*1.602176634e-4;
+    dgtz["ADC_ADC"] = std::round(electrons);
+    dgtz["ADC_time"] = identity[4].time;
+    if (identity[4].id < 1 || identity[4].id > uRgrooveC.number_of_strip ||
+        electrons <= 0 || charge_fC < uRgrooveC.threshold_fC) {
+        rejectHitConditions = true;
+        dgtz["ADC_ADC"] = 0;
     }
 	dgtz["ADC_ped"]   = 0;
 	
@@ -148,371 +131,41 @@ vector<identifier> uRgroove_HitProcess::processID(vector<identifier> id, G4Step*
              ->GetTopTransform()
              .TransformPoint(xyz);
 
-    // The original LMU strip algorithm was written for G4Trap volumes.
-    // For the HallC2026 compact rectangular geometries, the sensitive gas
-    // volume can be a G4Box.  Treat a Box as a special trapezoid with
-    // equal small and large x half-lengths, so the same strip-finding code
-    // can still be used and the component field becomes a real strip ID.
-    G4VTouchable* TH = (G4VTouchable*) aStep->GetPreStepPoint()->GetTouchable();
-    G4VSolid* solid = TH->GetSolid();
-    G4Trap* Trap = dynamic_cast<G4Trap*>(solid);
-    G4Box*  Box  = dynamic_cast<G4Box*>(solid);
-
-    if (Trap == nullptr && Box == nullptr) {
-        cout << "Warning: uRgroove sensitive volume is neither G4Trap nor G4Box. Returning original id." << endl;
-
-        if (id.size() > 0) {
-            id[id.size() - 1].id_sharing = 1.0;
-        }
-
-        return id;
-    }
-
-    bool isProto = false;
-    if (solid->GetName().find("proto") != std::string::npos) {
-        isProto = true;
-    }
-
-    if (Trap != nullptr) {
-        // Get trapezoid dimensions from the actual G4Trap volume.
-        uRgrooveC.Xhalf_base      = Trap->GetXHalfLength1();
-        uRgrooveC.Xhalf_Largebase = Trap->GetXHalfLength2();
-        uRgrooveC.Yhalf           = Trap->GetYHalfLength1();
-        uRgrooveC.Zhalf           = Trap->GetZHalfLength();
-    }
-    else {
-        // G4Box case: rectangular active area.
-        // Geant4 lengths here are in the same CLHEP units used by lxyz.
-        uRgrooveC.Xhalf_base      = Box->GetXHalfLength();
-        uRgrooveC.Xhalf_Largebase = Box->GetXHalfLength();
-        uRgrooveC.Yhalf           = Box->GetYHalfLength();
-        uRgrooveC.Zhalf           = Box->GetZHalfLength();
-        /*cout << "DEBUG uRgroove G4Box branch used. "
-     << "Box Xhalf=" << Box->GetXHalfLength()/mm
-     << " Yhalf=" << Box->GetYHalfLength()/mm
-     << endl;*/
-    }
-
-    double depe = aStep->GetTotalEnergyDeposit();
-    double time = aStep->GetPostStepPoint()->GetGlobalTime();
-
-    // If no deposited energy, avoid division by zero later.
-    if (depe <= 0) {
-        if (id.size() > 0) {
-            id[id.size() - 1].id_sharing = 1.0;
-        }
-        return id;
-    }
-
-    // ------------------------------------------------------------
-    // STRIP U
-    // layer = 1, component = U strip number
-    // ------------------------------------------------------------
-    uRgrooveC.get_strip_info("strip_u", isProto);
-    vector<uRgroove_strip_found> multi_hit_u =
-        URgroove_strip.FindStrip(lxyz, depe, uRgrooveC, time, isProto);
-
-    //cout << "uRgroove U strips found: " << multi_hit_u.size() << endl;
-
-    for (unsigned int h = 0; h < multi_hit_u.size(); h++) {
-        if (multi_hit_u.at(h).numberID < 1 ||
-            multi_hit_u.at(h).numberID > uRgrooveC.number_of_strip ||
-            multi_hit_u.at(h).weight <= 0) continue;
-    /*cout << "  U strip " << h
-         << " numberID = " << multi_hit_u.at(h).numberID
-         << " weight = " << multi_hit_u.at(h).weight
-         << " time = " << multi_hit_u.at(h).time
-         << endl;*/
-        for (unsigned int j = 0; j < id.size(); j++) {
-
-            identifier this_id;
-            this_id.name = id[j].name;
-            this_id.rule = id[j].rule;
-            this_id.id   = id[j].id;
-            this_id.time = id[j].time;
-
-            // U readout plane
-            if (this_id.name == "layer") {
-                this_id.id = 1;
+    // XY uses rectangular solids; UV uses the Boolean intersection
+    // in urgroove_geometry_updated.pl. Local axes must be preserved.
+    G4VSolid* solid = aStep->GetPreStepPoint()->GetTouchableHandle()->GetSolid();
+    auto* trap = dynamic_cast<G4Trap*>(solid);
+    auto* box = dynamic_cast<G4Box*>(solid);
+    const bool uv = dynamic_cast<G4IntersectionSolid*>(solid) != nullptr;
+    if (!trap && !box && !uv) return yid;
+    uRgrooveConstants c = uRgrooveC;
+    c.Zhalf = trap ? trap->GetZHalfLength() : (box ? box->GetZHalfLength() : 1.5*mm);
+    // UV provisional: symmetric stereo and U/V assignment pending confirmation.
+    c.stripU_stereo_angle = uv ? -13.0 : -90.0;
+    c.stripV_stereo_angle = uv ?  13.0 :   0.0;
+    const double depe = aStep->GetTotalEnergyDeposit();
+    if (!(depe > 0)) return yid;
+    const double time = aStep->GetPostStepPoint()->GetGlobalTime();
+    const double charge = uRgroove_strip::SampleCharge(depe,c);
+    if (!(charge > 0)) return yid;
+    const double expected = c.gain*depe/eV/c.w_i;
+    for (int layer=1;layer<=2;++layer) {
+        c.get_strip_info(layer==1 ? "strip_u" : "strip_v",false);
+        const auto hits = URgroove_strip.FindStripWithCharge(lxyz,charge,c,time);
+        for (const auto& hit : hits) {
+            for (auto this_id : id) {
+                if (this_id.name=="layer") this_id.id=layer;
+                if (this_id.name=="component") {
+                    this_id.id=hit.numberID;
+                    this_id.time=hit.time;
+                }
+                this_id.id_sharing=hit.weight/expected;
+                yid.push_back(this_id);
             }
-
-            // Strip number
-            if (this_id.name == "component") {
-                this_id.id = multi_hit_u.at(h).numberID;
-                this_id.time = multi_hit_u.at(h).time;
-            }
-
-            this_id.TimeWindow = id[j].TimeWindow;
-            this_id.TrackId    = id[j].TrackId;
-
-            this_id.id_sharing =
-                multi_hit_u.at(h).weight / (uRgrooveC.gain * 1e6 * depe / uRgrooveC.w_i);
-
-            yid.push_back(this_id);
         }
     }
-
-    // ------------------------------------------------------------
-    // STRIP V
-    // layer = 2, component = V strip number
-    // ------------------------------------------------------------
-    uRgrooveC.get_strip_info("strip_v", isProto);
-    vector<uRgroove_strip_found> multi_hit_v =
-        URgroove_strip.FindStrip(lxyz, depe, uRgrooveC, time, isProto);
-
-/*cout<<"DEBUG uRgroove returned IDs: ";
-for (unsigned int ii = 0; ii < id.size(); ii++) {
-    cout<<" [id="<<id[ii].id<<", sharing="<<id[ii].id_sharing<<"]";
-}
-cout<<endl;*/
-    //cout << "uRgroove V strips found: " << multi_hit_v.size() << endl;
-
-    for (unsigned int h = 0; h < multi_hit_v.size(); h++) {
-        if (multi_hit_v.at(h).numberID < 1 ||
-            multi_hit_v.at(h).numberID > uRgrooveC.number_of_strip ||
-            multi_hit_v.at(h).weight <= 0) continue;
-	
-   /* cout << "  V strip " << h
-         << " numberID = " << multi_hit_v.at(h).numberID
-         << " weight = " << multi_hit_v.at(h).weight
-         << " time = " << multi_hit_v.at(h).time
-         << endl;*/
-
-        for (unsigned int j = 0; j < id.size(); j++) {
-
-            identifier this_id;
-            this_id.name = id[j].name;
-            this_id.rule = id[j].rule;
-            this_id.id   = id[j].id;
-            this_id.time = id[j].time;
-
-            // V readout plane
-            if (this_id.name == "layer") {
-                this_id.id = 2;
-            }
-
-            // Strip number
-            if (this_id.name == "component") {
-                this_id.id = multi_hit_v.at(h).numberID;
-                this_id.time = multi_hit_v.at(h).time;
-            }
-
-            this_id.TimeWindow = id[j].TimeWindow;
-            this_id.TrackId    = id[j].TrackId;
-
-            this_id.id_sharing =
-                multi_hit_v.at(h).weight / (uRgrooveC.gain * 1e6 * depe / uRgrooveC.w_i);
-
-            yid.push_back(this_id);
-        }
-    }
-
     return yid;
 }
-
-
-/*vector<identifier> uRgroove_HitProcess::processID(vector<identifier> id, G4Step* aStep, detector Detector)
-{
-    vector<identifier> yid;
-
-    // Local position inside the sensitive cathode gas volume
-    G4ThreeVector globalPos = aStep->GetPostStepPoint()->GetPosition();
-    G4ThreeVector localPos =
-        aStep->GetPreStepPoint()
-             ->GetTouchableHandle()
-             ->GetHistory()
-             ->GetTopTransform()
-             .TransformPoint(globalPos);
-
-    double x_mm = localPos.x() / mm;
-    double y_mm = localPos.y() / mm;
-
-    // Current Box geometry:
-    // dimensions = 10*cm 10*cm zhalf
-    // so half-size is 10 cm = 100 mm.
-    double half_x_mm = 100.0;
-    double half_y_mm = 100.0;
-
-    // LMU pitch is 1 mm.
-    double pitch_x_mm = 1.0;
-    double pitch_y_mm = 1.0;
-
-    int nstrip_x = int(2.0 * half_x_mm / pitch_x_mm);
-    int nstrip_y = int(2.0 * half_y_mm / pitch_y_mm);
-
-    int xstrip = int((x_mm + half_x_mm) / pitch_x_mm) + 1;
-    int ystrip = int((y_mm + half_y_mm) / pitch_y_mm) + 1;
-
-    if (xstrip < 1) xstrip = 1;
-    if (xstrip > nstrip_x) xstrip = nstrip_x;
-
-    if (ystrip < 1) ystrip = 1;
-    if (ystrip > nstrip_y) ystrip = nstrip_y;
-
-    // ------------------------------------------------------------
-    // Output logical readout hit 1: X strip
-    // layer = 1, component = xstrip
-    // ------------------------------------------------------------
-    for (unsigned int j = 0; j < id.size(); j++) {
-        identifier this_id = id[j];
-
-        if (this_id.name == "layer") {
-            this_id.id = 1;
-        }
-
-        if (this_id.name == "component") {
-            this_id.id = xstrip;
-            this_id.id_sharing = 1.0;
-            this_id.time = aStep->GetPostStepPoint()->GetGlobalTime();
-        }
-
-        yid.push_back(this_id);
-    }
-    // ------------------------------------------------------------
-    // Output logical readout hit 2: Y strip
-    // layer = 2, component = ystrip
-    // ------------------------------------------------------------
-    for (unsigned int j = 0; j < id.size(); j++) {
-        identifier this_id = id[j];
-
-        if (this_id.name == "layer") {
-            this_id.id = 2;
-        }
-
-        if (this_id.name == "component") {
-            this_id.id = ystrip;
-            this_id.id_sharing = 1.0;
-            this_id.time = aStep->GetPostStepPoint()->GetGlobalTime();
-        }
-
-        yid.push_back(this_id);
-    }
-
-    return yid;
-}*/
-
-
-/*vector<identifier> uRgroove_HitProcess :: processID(vector<identifier> id, G4Step* aStep, detector Detector)
-{
-	
-	//uRgrooveConstants uRgrooveC;
-	
-	vector<identifier> yid;
-	uRgroove_strip URgroove_strip;
-	// double Lorentz_angle=0;
-	G4ThreeVector   xyz    = aStep->GetPostStepPoint()->GetPosition();
-	G4ThreeVector  lxyz    = aStep->GetPreStepPoint()->GetTouchableHandle()->GetHistory()->GetTopTransform().TransformPoint(xyz); ///< Local Coordinates of interaction
-	
-	
-	
-	
-	G4VTouchable* TH = (G4VTouchable*) aStep->GetPreStepPoint()->GetTouchable();
-	G4Trap *Trap = dynamic_cast<G4Trap*>(TH->GetSolid());
-	
-	//cout << Trap->GetName()<<endl;
-
-	 bool isProto = false;
-	 if(Trap->GetName().find("proto")!=std::string::npos) isProto = true;
-
-	uRgrooveC.Xhalf_base = Trap->GetXHalfLength1();
-	uRgrooveC.Xhalf_Largebase = Trap->GetXHalfLength2();
-	uRgrooveC.Yhalf = Trap->GetYHalfLength1();
-	uRgrooveC.Zhalf = Trap->GetZHalfLength();
-	
-	//int sector = id[0].id;
-	// int chamber = id[1].id;
-	
-	double depe = aStep->GetTotalEnergyDeposit();
-	double time = aStep->GetPostStepPoint()->GetGlobalTime();
-	
-	// STRIP U 
-    uRgrooveC.get_strip_info("strip_u", isProto);
-    vector<uRgroove_strip_found> multi_hit_u = URgroove_strip.FindStrip(lxyz, depe, uRgrooveC, time, isProto);
-    int n_multi_hits_u = multi_hit_u.size();
-
-
-    for(int h=0; h<n_multi_hits_u; h++){
-
-    		for(int j=0; j<5; j++)
-    		{
-    			// j=0 region ; j=1 sector; j2 chamber; j3 layer; j4 component
-
-    			identifier this_id;
-    			this_id.name       = id[j].name;
-    			this_id.rule       = id[j].rule;
-
-    			if(j==0) this_id.id = id[j].id;
-    			if(j==1) this_id.id = id[j].id;
-    			if(j==2) this_id.id = id[j].id;
-    			if(j==3) {
-    				this_id.id = 2*id[0].id-1;
-    			}
-    			this_id.time       = id[j].time;
-
-    			if(j==4){    //J==4 strip ID
-    				if(id[2].id>0) {
-					    if(multi_hit_u.at(h).numberID ==-15000){
-					    	this_id.id  = multi_hit_u.at(h).numberID ;
-					    } else {
-					    	this_id.id  = multi_hit_u.at(h).numberID + std::accumulate(uRgrooveC.number_strip_chamber,uRgrooveC.number_strip_chamber +id[2].id-1,0);
-					    }
-    				}else this_id.id  = multi_hit_u.at(h).numberID;
-    					this_id.time       = multi_hit_u.at(h).time;
-
-    					}
-
-    			this_id.TimeWindow = id[j].TimeWindow;
-    			this_id.TrackId    = id[j].TrackId;
-    			this_id.id_sharing = multi_hit_u.at(h).weight/(uRgrooveC.gain*1e6*depe/uRgrooveC.w_i);
-
-    			yid.push_back(this_id);
-    		}
-
-    }
-
-	
-    // STRIP V 
-    uRgrooveC.get_strip_info("strip_v", isProto);
-	vector<uRgroove_strip_found> multi_hit_v = URgroove_strip.FindStrip(lxyz, depe, uRgrooveC, time, isProto);
-	int n_multi_hits_v = multi_hit_v.size();
-
-	 for(int h=0; h<n_multi_hits_v; h++){
-	 		for(int j=0; j<5; j++)
-	 		{
-	 			identifier this_id;
-				this_id.name       = id[j].name;
-				this_id.rule       = id[j].rule;
-				if(j==0) this_id.id = id[j].id;
-				if(j==1) this_id.id = id[j].id;
-				if(j==2) this_id.id = id[j].id;
-				if(j==3) this_id.id = 2*id[0].id;
-				this_id.time       = id[j].time;
-
-				if(j==4){    //J==4 strip ID
-				   if(id[2].id>0) {
-					    if(multi_hit_v.at(h).numberID ==-15000){
-					    	this_id.id  = multi_hit_v.at(h).numberID ;
-					    } else {
-					    	this_id.id  = multi_hit_v.at(h).numberID + std::accumulate(uRgrooveC.number_strip_chamber,uRgrooveC.number_strip_chamber +id[2].id-1,0);
-					    }
-
-				   }else this_id.id  = multi_hit_v.at(h).numberID;
-				   	   this_id.time       = multi_hit_v.at(h).time;
-				}
-				this_id.TimeWindow = id[j].TimeWindow;
-				this_id.TrackId    = id[j].TrackId;
-				this_id.id_sharing = multi_hit_v.at(h).weight/(uRgrooveC.gain*1e6*depe/uRgrooveC.w_i);
-				yid.push_back(this_id);
-	 	}
-	 		}
-	
-	
-	return yid;
-	
-}*/
-
-
-
 
 // - electronicNoise: returns a vector of hits generated / by electronics.
 vector<MHit*> uRgroove_HitProcess :: electronicNoise()

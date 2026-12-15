@@ -2,59 +2,49 @@
 #include "uRgroove_strip.h"
 #include "Randomize.hh"
 #include "G4Poisson.hh"
+#include "G4SystemOfUnits.hh"
 #include <iostream>
 #include <cmath>
 #define _USE_MATH_DEFINES
 
-vector<uRgroove_strip_found> uRgroove_strip::FindStrip(G4ThreeVector xyz , double Edep, uRgrooveConstants uRgroovec, double time, bool isProto)
+// Approximate Fano model: binomial with p ~ 1-F, mixed with
+// stochastic rounding of the trial count to preserve the mean.
+// At very low mean the integer variance cannot always equal F*mean.
+double uRgroove_strip::SampleCharge(double Edep, const uRgrooveConstants& c)
 {
-    vector<uRgroove_strip_found> strip_found;
-    uRgroove_strip_found ThisStrip;
+    const double mu = Edep/eV/c.w_i;
+    if (!(mu > 0)) return 0;
+    const double p = 1.0-c.fano;
+    const double trials = mu/p;
+    double n = std::floor(trials);
+    if (G4UniformRand() < trials-n) n += 1;
+    const double primary = n > 0 ? CLHEP::RandBinomial::shoot(n,p) : 0;
+    return primary > 0 ? G4Poisson(primary*c.gain) : 0;
+}
 
-    // Convert deposited energy to the number of primary electrons.
-    int N_el = 1e6*Edep/uRgroovec.w_i;
+vector<uRgroove_strip_found> uRgroove_strip::FindStrip(G4ThreeVector xyz, double Edep, uRgrooveConstants c, double time, bool isProto)
+{
+    (void)isProto;
+    return FindStripWithCharge(xyz, SampleCharge(Edep,c), c, time);
+}
 
-    if (N_el == 0) {
-        ThisStrip.numberID = -15000;
-        ThisStrip.weight   = 1;
-        ThisStrip.time     = -1;
-        strip_found.push_back(ThisStrip);
-        return strip_found;
-    }
-
-    N_el = G4Poisson(N_el*uRgroovec.gain);
-
-    // Transform the hit position into the strip coordinate frame.
-    // y_real is the coordinate perpendicular to the strip direction.
-    double x_real = xyz.x()*cos(M_PI*uRgroovec.get_stereo_angle()/180) + xyz.y()*sin(M_PI*uRgroovec.get_stereo_angle()/180);
-    double y_real = xyz.y()*cos(M_PI*uRgroovec.get_stereo_angle()/180) - xyz.x()*sin(M_PI*uRgroovec.get_stereo_angle()/180);
-    double z_real = xyz.z();
-
-    // HallC2026 local strip numbering, following the corrected uRwell scheme:
-    // component = 1 ... number_of_strip for each sector and U/V readout layer.
-    // With Yhalf = 5.12 cm and number_of_strip = 512, pitch = 0.2 mm.
-    // This replaces the old cluster-centered renumbering that could produce component 0.
-    double pitch = 2.0*uRgroovec.Yhalf/uRgroovec.number_of_strip;
-    int stripID = (int) floor((y_real + uRgroovec.Yhalf)/pitch) + 1;
-
-    // Reject hits outside the active strip range.
-    if (stripID < 1 || stripID > uRgroovec.number_of_strip) {
-        ThisStrip.numberID = -15000;
-        ThisStrip.weight   = 1;
-        ThisStrip.time     = -1;
-        strip_found.push_back(ThisStrip);
-        return strip_found;
-    }
-
-    // Drift-time contribution.
-    double time_dz = fabs(-uRgroovec.Zhalf/cm + z_real/cm)/uRgroovec.v_drift;
-
-    ThisStrip.numberID = stripID;
-    ThisStrip.weight   = N_el;
-    ThisStrip.time     = time + time_dz + G4RandGauss::shoot(0., uRgroovec.sigma_time);
-
-    strip_found.push_back(ThisStrip);
-    return strip_found;
+vector<uRgroove_strip_found> uRgroove_strip::FindStripWithCharge(G4ThreeVector xyz, double charge, uRgrooveConstants c, double time)
+{
+    vector<uRgroove_strip_found> out;
+    if (!(charge > 0)) return out;
+    const double theta = c.get_stereo_angle()*deg;
+    const double s = xyz.y()*std::cos(theta)-xyz.x()*std::sin(theta);
+    const double pitch = c.get_strip_pitch()*mm;
+    const double half = 0.5*c.number_of_strip*pitch;
+    const int strip = static_cast<int>(std::floor((s+half)/pitch))+1;
+    if (strip < 1 || strip > c.number_of_strip) return out;
+    uRgroove_strip_found hit;
+    hit.numberID = strip;
+    hit.weight = charge;
+    hit.time = time + std::abs((xyz.z()+c.Zhalf)/cm)/c.v_drift
+               + G4RandGauss::shoot(0.,c.sigma_time);
+    out.push_back(hit);
+    return out;
 }
 
 double uRgroove_strip::Weight_td(int strip, double x, double y, double z, uRgrooveConstants uRgroovec, bool isProto){

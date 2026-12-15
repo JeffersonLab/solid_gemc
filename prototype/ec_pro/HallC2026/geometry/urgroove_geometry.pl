@@ -40,9 +40,22 @@ my @module_flipped = (
     0,
 );
 
-# GEM-like transverse size.
-my $manual_hx = 5.12;  # cm
-my $manual_hy = 5.12;  # cm
+# Select each installed module explicitly. Original square modules retained
+# as XY by default; change either entry to UV for the hexagonal prototype.
+my @module_readout = ("XY", "UV");
+my $xy_hx = 5.0; # cm, confirmed active width
+my $xy_hy = 5.0;
+# UV outline extracted from vector PDF 3444ITEM2_activearea.pdf,
+# assuming native PDF scale (72 points/inch). Bounding box 10.000 x 10.4995 cm.
+# The earlier nominal 9.2 x 10 cm does not match the bounding box.
+# Centered intersection of vertical slab and two oblique bands.
+my $uv_hx = 5.000015;
+my $uv_hy = 5.249743;
+my $uv_edge_angle = 13.249574; # drawing edge angle, not nominal stereo angle
+my $uv_band_halfwidth = 5.120002; # cm, perpendicular to oblique edge
+# Strip directions in PDF view are approximately +/-13.2 deg;
+# U/V assignment and viewing convention must be confirmed in hit process.
+
 
 # uRGroove detail configuration.
 # Layer stack and thicknesses follow the information from Jaydeep:
@@ -57,11 +70,13 @@ my $manual_hy = 5.12;  # cm
 #   Copper      -> Cu
 #   EM528       -> EM528
 #   Carbon      -> dlc
-my $readout_pitch_cm    = 0.020;  # 200 um
+my $readout_pitch_cm    = 0.040;  # 400 um
+my $readout_width_cm    = 0.020;  # 200 um
+my $nstrips = 256; # per X/Y/U/V readout layer
+my $stereo_angle_deg = 26; # nominal angle between U and V
 my $groove_top_width_cm = 0.007;  # 70 um
 
-# For 10.24 cm full width and 0.020 cm pitch, this is 512 strips.
-my $approx_nstrips = int((2.0*$manual_hx)/$readout_pitch_cm + 0.5);
+# Nominal channel span = 256 * 0.040 = 10.24 cm; not active width.
 
 my %color = (
     "kapton"       => "bf0000",
@@ -108,6 +123,48 @@ sub print_checked_det
     print_det(\%configuration, $d);
 }
 
+# Build one continuous hexagonal solid using centered Boolean operands.
+# All operands are Component volumes, not physical detector layers.
+# Centered operands preserve the local origin for the hit process.
+sub uv_shape
+{
+    my ($name, $mother, $hz) = @_;
+    my @parts = (
+        ["slab", $uv_hx, 12.0, $hz, 0],
+        ["band_a", 12.0, $uv_band_halfwidth, $hz + 0.01, $uv_edge_angle],
+        ["band_b", 12.0, $uv_band_halfwidth, $hz + 0.01, -$uv_edge_angle],
+    );
+    foreach my $p (@parts) {
+        my ($suffix, $hx, $hy, $z, $angle) = @$p;
+        my %d = init_det();
+        $d{"name"} = "${name}_${suffix}";
+        $d{"mother"} = $mother;
+        $d{"description"} = "UV hexagon Boolean operand";
+        $d{"pos"} = "0*cm 0*cm 0*cm";
+        $d{"rotation"} = "0*deg 0*deg $angle*deg";
+        $d{"type"} = "Box";
+        $d{"dimensions"} = "$hx*cm $hy*cm $z*cm";
+        $d{"material"} = "Component";
+        $d{"color"} = "aaaaaa";
+        $d{"visible"} = 0;
+        set_common(\%d);
+        print_checked_det(\%d);
+    }
+    my %d = init_det();
+    $d{"name"} = "${name}_partial";
+    $d{"mother"} = $mother;
+    $d{"description"} = "UV intermediate Boolean intersection";
+    $d{"pos"} = "0*cm 0*cm 0*cm";
+    $d{"type"} = "Operation: ${name}_slab * ${name}_band_a";
+    $d{"dimensions"} = "0";
+    $d{"material"} = "Component";
+    $d{"color"} = "aaaaaa";
+    $d{"visible"} = 0;
+    set_common(\%d);
+    print_checked_det(\%d);
+    return ("Operation: ${name}_partial * ${name}_band_b", "0");
+}
+
 sub make_urgroove
 {
     my %detector;
@@ -140,18 +197,21 @@ sub make_urgroove
     {
         my $DetectorName = "${DetectorBaseName}_${imod}";
         my $z0 = $module_z[$imod];
+        my $readout = $module_readout[$imod];
+        die "Invalid readout for module $imod" unless defined $readout && ($readout eq "XY" || $readout eq "UV");
+        my ($manual_hx, $manual_hy) = $readout eq "UV" ? ($uv_hx, $uv_hy) : ($xy_hx, $xy_hy);
 
         %detector = init_det();
 
         $detector{"name"}        = $DetectorName;
         $detector{"mother"}      = $DetectorMother;
         $detector{"description"} =
-            "SoLID uRGroove module $imod mother; groove top ${groove_top_width_cm} cm; pitch ${readout_pitch_cm} cm; approx strips $approx_nstrips";
+            "SoLID uRGroove module $imod mother; groove top ${groove_top_width_cm} cm; pitch ${readout_pitch_cm} cm; readout $readout; strips $nstrips; strip width ${readout_width_cm} cm; nominal UV stereo ${stereo_angle_deg} deg";
         $detector{"pos"}         = "$x0*cm $y0*cm $z0*cm";
         $detector{"rotation"}    = "0*deg 0*deg 0*deg";
         $detector{"color"}       = "aaaaaa";
         $detector{"type"}        = "Box";
-        $detector{"dimensions"}  = "$manual_hx*cm $manual_hy*cm $mother_z_half*cm";
+        $detector{"dimensions"}  = sprintf("%.8f*cm %.8f*cm %s*cm", $manual_hx + 0.01, $manual_hy + 0.01, $mother_z_half);
 
         if ($USE_VOLUME_TABLE) {
             my ($type_from_table, $dim_from_table) =
@@ -198,6 +258,11 @@ sub make_urgroove
                 "$manual_hy*cm $manual_hx*cm $manual_hx*cm 0*deg " .
                 "$manual_hy*cm $manual_hx*cm $manual_hx*cm 0*deg";
 
+            if ($readout eq "UV") {
+                ($detector{"type"}, $detector{"dimensions"}) =
+                    uv_shape($detector{"name"}, $DetectorName, $zhalf);
+            }
+
             if ($USE_VOLUME_TABLE) {
                 my ($type_from_table, $dim_from_table) =
                     get_volume_info("layer", $imod, $group, $mat, $i, $is_flipped);
@@ -215,8 +280,9 @@ sub make_urgroove
             # Sensitive ionization volume:
             # only gas1 is sensitive, based on Jaydeep's confirmation.
             # uRgroove_HitProcess::processID() maps each sensitive gas hit to:
-            #   layer 1 -> U strips
-            #   layer 2 -> V strips
+            #   layer 1 -> X (XY) or U (UV) strips
+            #   layer 2 -> Y (XY) or V (UV) strips
+            # C++ must select matching readout by sector; IDs unchanged.
             if ($group eq "gas1" && $mat eq "urgroove_gas") {
                 $detector{"sensitivity"} = $HIT_TYPE;
                 $detector{"hit_type"}    = $HIT_TYPE;
