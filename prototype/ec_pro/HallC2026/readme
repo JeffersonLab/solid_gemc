@@ -6,6 +6,34 @@ for "cc_pro_tcd" location, change $AngY_tcd (angle relative to beam direction) ,
 for different gas in Cherenkov, change "$material_gas", $material_pmt_surface in cc_pro_geometry.pl
 give different "variation" for various different geometry
 
+=rare-earth magnet 2026 (simplified) ==
+magnet_rareearth2026 (geometry/magnet_rareearth2026*.pl, variation Original) replaces magnet_cad_11rings_15deg.
+Its positions are local to cc_pro_tcd; the angle and distance come only from the cc_pro_tcd variation (15deg here):
+pure aluminum box 332.7 x 332.7 x 353.8 mm with a 130.0 mm diameter bore, the outer size of
+field/"toaster magnet assembly.step" (see field/readme.md). In cc_pro_tcd (15deg) it spans
+z = -215.48 .. -180.10 cm (centre -197.79 cm, old 11-ring magnet centre -198 cm), ending 1 mm before PbTunnel.
+solid_magnet_virtualplane__geometry_Original.txt = the 15deg variation (as on GitHub) with only the
+Pb collimator disabled (exist = 0 on its box, hole and final rows, 2026-12-15) because it has no opening (known
+issue below). plane_3 stays at z = -215 cm (GitHub value), 0.48 cm inside the magnet's upstream end (-215.48 cm):
+CHECK_OVERLAPS reports solid_magnet_virtualplane_3 overlapping magnet_rareearth2026 (not fixed). With the collimator disabled, 1 GeV e-
+on the magnet axis with the magnet, this variation and the field: 100/100 pass, kick -20.56 +- 0.07 MeV/c.
+Farm: farmjob/solid.gcard_rareearth2026_15deg + do_it_all.sh_rareearth2026_15deg, field map
+magnet_hallcrareearth2026 with DISPLACE (-466.25, 0, 1740.07) cm and ROTATE (0, 15, 0) deg (FWHM midpoint of
+the measured field on the box centre). The rotation needs gemc with the ROTATE_FIELDMAP region fix
+(solid_gemc PR #24, mod/gemc/2.9/new.txt item 6).
+Checks (2026-12-15, mod/gemc/2.9 build): CHECK_OVERLAPS on the farm gcard with plane_3 at -216 cm: magnet, plane_3,
+collimator OK, no new overlaps (the 6 left are also in the 11-ring gcard). With plane_3 back at -215 cm: plane_3
+overlaps the magnet (only new overlap). 1 GeV e- along the magnet axis, 100 events, magnet only:
+all pass the bore, kick py = -20.60 +- 0.07 MeV/c (no field: -0.10, rms 0.67 from air scattering), net 20.50 MeV/c,
+expected 0.29979 x 0.06834 T m = 20.49 MeV/c. Parallel tracks at local x = 6 / 7 / 10 cm: 100 / 0 / 0 of 100 pass
+(bore radius 6.5 cm). The DISPLACE values come from the cc_pro_tcd 15deg position, not from this on-axis test.
+Known issue (not changed): solid_magnet_virtualplane_collimator_final uses "Operation:" without "@", so gemc
+takes the hole row's position (z -217.2 cm) as an offset from the box (mod/gemc/2.9/detector/detector.cc:680-685)
+and the hole lands 2 m away; the box (G4_Pb) and hole rows also have exist=1, so they are placed as real volumes.
+The collimator has no opening: 1 GeV e- on the magnet axis, no magnet, 100 events, 15deg variation as is:
+0/100 primaries pass; same file with only the box and hole rows set to Component and the hole at 0: 99/100.
+The 60cm, 30cm... variations have the same rows (not tested).
+
 = run simulation =====
 refer to running simulationin container at https://github.com/JeffersonLab/solid_release/blob/master/howto.md
 
@@ -17,8 +45,9 @@ cd geometry
 ./solid_spd.pl config.dat
 ./solid_ec.pl config.dat
 ./solid_gem.pl config.dat
-./solid_magnet_virtualplane.pl config.dat
+./solid_magnet_virtualplane.pl config.dat   (overwrites solid_magnet_virtualplane__geometry_Original.txt, the rare-earth layout; write to another name)
 ./solid_collimator.pl config.dat
+./magnet_rareearth2026.pl config.dat   (writes magnet_rareearth2026__geometry_Original.txt directly)
 then rename output text file with proper variation
 
 run with graphic

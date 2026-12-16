@@ -1,14 +1,16 @@
 <gcard>
 
 <detector name="../geometry/beamline" factory="TEXT" variation="LD2"/>
-<detector name="../geometry/cc_pro_tcd" factory="TEXT" variation="18deg"/>
+<detector name="../geometry/cc_pro_tcd" factory="TEXT" variation="15deg"/>
 <detector name="../geometry/cc_pro" factory="TEXT" variation="Original"/>
 <detector name="../geometry/solid_spd" factory="TEXT" variation="Original"/>
 <detector name="../geometry/solid_ec" factory="TEXT" variation="Original"/>
-<detector name="../geometry/solid_gem" factory="TEXT" variation="Original"/>
+<detector name="../geometry/solid_lmu_gem" factory="TEXT" variation="Original"/>
 <detector name="../geometry/solid_magnet_virtualplane" factory="TEXT" variation="Original"/>
-<detector name="../geometry/solid_collimator" factory="TEXT" variation="11rings"/>
-<detector name="../geometry/magnet_cad_11rings/" factory="CAD"/>
+<detector name="../geometry/solid_urwell" factory="TEXT" variation="Original"/>
+<detector name="../geometry/solid_urgroove" factory="TEXT" variation="Original"/>
+<detector name="../geometry/magnet_rareearth2026" factory="TEXT" variation="Original"/>
+
 <!--
 <detector name="../../HallC2022/geometry/beamline_cad/" factory="CAD"/>
 -->
