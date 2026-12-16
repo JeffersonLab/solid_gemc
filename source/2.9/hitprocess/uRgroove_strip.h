@@ -10,6 +10,8 @@ using namespace CLHEP;
 #include <string>
 #include <vector>
 #include <map>
+#include <algorithm>
+#include <iterator>
 
 using namespace std;
 
@@ -49,6 +51,8 @@ public:
 
 	
 	// Detector response characteristics
+	double fano = 0.18;
+	double threshold_fC = 0.0; // disabled until calibrated
 	double w_i; //ionization potential assumed to be 25 eV
 	double sigma_td;         // effective value to take into account transverse diffusion + charge dispersion
 	int nb_sigma;            // Number of sigma to study around the closest strip
@@ -131,6 +135,8 @@ public:
 	G4ThreeVector strip_endpoint2;
 	
 	vector<uRgroove_strip_found> FindStrip( G4ThreeVector   xyz , double Edep, uRgrooveConstants uRgroovec, double time, bool isProto); // Strip Finding Routine
+	static double SampleCharge(double Edep, const uRgrooveConstants& c);
+	vector<uRgroove_strip_found> FindStripWithCharge(G4ThreeVector xyz, double charge, uRgrooveConstants c, double time);
 	void Carac_strip(int strip, uRgrooveConstants uRgroovec); //length of the strip
 	double Weight_td(int strip, double x, double y, double z, uRgrooveConstants uRgroovec, bool isProto); //Compute the fraction of Nel falling onto the strip, depending on x,y in the FMT coordinate system
 	bool Build_strip(int strip, uRgrooveConstants uRgroovec );
