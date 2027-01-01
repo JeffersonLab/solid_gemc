@@ -24,6 +24,8 @@ hitp_sources = Split("""
 	hitprocess/solid_spd_hitprocess.cc	
 	hitprocess/solid_mrpc_hitprocess.cc
 	hitprocess/solid_spacal_hitprocess.cc
+	hitprocess/solid_sphenix_emcal_hitprocess.cc
+	hitprocess/solid_star_fecal_hitprocess.cc
 	hitprocess/uRwell_hitprocess.cc
 	hitprocess/uRwell_strip.cc
 	hitprocess/uRgroove_hitprocess.cc
