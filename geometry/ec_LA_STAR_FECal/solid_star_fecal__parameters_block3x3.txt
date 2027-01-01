@@ -1,0 +1,37 @@
+star_fecal_birks_kB      | 0.126        | counts | Birks kB in mm/MeV (polystyrene, Geant3 BIRK2 0.013 g/cm2/MeV as STAR) | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+star_fecal_time_min      | 0            | ns     | start of the per-step time window in the hit process | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+star_fecal_time_max      | 100          | ns     | end of the per-step time window in the hit process | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+tower_dx                 | 5.542        | cm     | tower face (STAR WcalGeo1 DX) | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+tower_pitch              | 5.572        | cm     | tower pitch = face + clearance 0.03 | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+n_layer                  | 66           | counts | scintillator layers (65 lead plates) | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_scint                 | 0.4          | cm     | scintillator tile | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_paper                 | 0.012        | cm     | paper sheet, one on each side of a tile | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_lead                  | 0.15         | cm     | lead plate | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_steel                 | 0.1          | cm     | steel plate at each stack end | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_plastic               | 0.5          | cm     | plastic plate at each stack end | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_loop                  | 1.5          | cm     | fiber-loop end upstream (air), PHENIX drawing | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_readout               | 13.9         | cm     | readout end downstream (air placeholder) | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_stack                 | 37.734       | cm     | sensitive stack | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+dz_tower                 | 54.334       | cm     | full tower length | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+z_front                  | -62.818      | cm     | upstream-most surface | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mother_rmin              | 0            | cm     | mother tube inner radius | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mother_rmax              | 24.2         | cm     | mother tube outer radius | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+nmodule                  | 9            | counts | modules placed | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod1_x                   | -11.144      | cm     | module 1 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod1_y                   | -11.144      | cm     | module 1 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod2_x                   | 0            | cm     | module 2 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod2_y                   | -11.144      | cm     | module 2 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod3_x                   | 11.144       | cm     | module 3 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod3_y                   | -11.144      | cm     | module 3 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod4_x                   | -11.144      | cm     | module 4 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod4_y                   | 0            | cm     | module 4 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod5_x                   | 0            | cm     | module 5 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod5_y                   | 0            | cm     | module 5 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod6_x                   | 11.144       | cm     | module 6 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod6_y                   | 0            | cm     | module 6 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod7_x                   | -11.144      | cm     | module 7 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod7_y                   | 11.144       | cm     | module 7 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod8_x                   | 0            | cm     | module 8 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod8_y                   | 11.144       | cm     | module 8 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod9_x                   | 11.144       | cm     | module 9 centre x | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -
+mod9_y                   | 11.144       | cm     | module 9 centre y | ec_LA_STAR_FECal | - | gemc_tables.py block3x3 | - | - | -

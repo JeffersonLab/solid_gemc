@@ -1,0 +1,1 @@
+  SL_starfecal_paper  |paper sheet around the tiles: cellulose C6H10O5 at 0.6 g/cm3, mass fractions  |       0.6  |         3  |               G4_C 0.4445 G4_H 0.0622 G4_O 0.4933  | none  | none  | none  | none  | none  | none  | none  |   -1  |   -1  |   -1  |   -1  |   -1  | none  |   -1  
