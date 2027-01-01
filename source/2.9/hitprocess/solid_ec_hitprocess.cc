@@ -56,7 +56,12 @@ map<string, double> solid_ec_HitProcess :: integrateDgt(MHit* aHit, int hitn)
 	// Get the shower half_length along z
 // 	double length_half = aHit->GetDetector().dimensions[0]; // Units: mm
 // 	cout <<"length_half "<< aHit->GetDetector().dimensions[0] <<" "<< aHit->GetDetector().dimensions[1] <<" "<< aHit->GetDetector().dimensions[2] << endl;
-	double length_half = 220; // Units: mm
+	double length_half = 220; // Units: mm, kept for the old "ec" geometry, where each layer is its own volume
+	// whole shower module: take it from the volume. Copies (CopyOf) have no solid of their own, so go through the logical volume
+	G4ThreeVector pMin, pMax;
+	aHit->GetDetector().GetLogical()->GetSolid()->BoundingLimits(pMin, pMax);
+	double half_z = 0.5*(pMax.z() - pMin.z());
+	if (half_z > 100) length_half = half_z;
 	
 	// Get info about detector material to eveluate Birks effect
 // 	double birks_constant=aHit->GetDetector().GetLogical()->GetMaterial()->GetIonisation()->GetBirksConstant();
@@ -127,9 +132,9 @@ map<string, double> solid_ec_HitProcess :: integrateDgt(MHit* aHit, int hitn)
 
 	dgtz["totEdepB"] = totEdepB;		
 	dgtz["totEend"] = totEend;		
-	dgtz["Edep_seg0"] = Edep_seg[0];dgtz["Edep_seg1"] = Edep_seg[1];dgtz["Edep_seg2"] = Edep_seg[2];dgtz["Edep_seg3"] = Edep_seg[3];dgtz["Edep_seg4"] = Edep_seg[4];dgtz["Edep_seg5"] = Edep_seg[6];dgtz["Edep_seg6"] = Edep_seg[7];dgtz["Edep_seg7"] = Edep_seg[7];dgtz["Edep_seg8"] = Edep_seg[8];dgtz["Edep_seg9"] = Edep_seg[9];
-	dgtz["EdepB_seg0"] = EdepB_seg[0];dgtz["EdepB_seg1"] = EdepB_seg[1];dgtz["EdepB_seg2"] = EdepB_seg[2];dgtz["EdepB_seg3"] = EdepB_seg[3];dgtz["EdepB_seg4"] = EdepB_seg[4];dgtz["EdepB_seg5"] = EdepB_seg[6];dgtz["EdepB_seg6"] = EdepB_seg[7];dgtz["EdepB_seg7"] = EdepB_seg[7];dgtz["EdepB_seg8"] = EdepB_seg[8];dgtz["EdepB_seg9"] = EdepB_seg[9];
-	dgtz["Eend_seg0"] = Eend_seg[0];dgtz["Eend_seg1"] = Eend_seg[1];dgtz["Eend_seg2"] = Eend_seg[2];dgtz["Eend_seg3"] = Eend_seg[3];dgtz["Eend_seg4"] = Eend_seg[4];dgtz["Eend_seg5"] = Eend_seg[6];dgtz["Eend_seg6"] = Eend_seg[7];dgtz["Eend_seg7"] = Eend_seg[7];dgtz["Eend_seg8"] = Eend_seg[8];dgtz["Eend_seg9"] = Eend_seg[9];
+	dgtz["Edep_seg0"] = Edep_seg[0];dgtz["Edep_seg1"] = Edep_seg[1];dgtz["Edep_seg2"] = Edep_seg[2];dgtz["Edep_seg3"] = Edep_seg[3];dgtz["Edep_seg4"] = Edep_seg[4];dgtz["Edep_seg5"] = Edep_seg[5];dgtz["Edep_seg6"] = Edep_seg[6];dgtz["Edep_seg7"] = Edep_seg[7];dgtz["Edep_seg8"] = Edep_seg[8];dgtz["Edep_seg9"] = Edep_seg[9];
+	dgtz["EdepB_seg0"] = EdepB_seg[0];dgtz["EdepB_seg1"] = EdepB_seg[1];dgtz["EdepB_seg2"] = EdepB_seg[2];dgtz["EdepB_seg3"] = EdepB_seg[3];dgtz["EdepB_seg4"] = EdepB_seg[4];dgtz["EdepB_seg5"] = EdepB_seg[5];dgtz["EdepB_seg6"] = EdepB_seg[6];dgtz["EdepB_seg7"] = EdepB_seg[7];dgtz["EdepB_seg8"] = EdepB_seg[8];dgtz["EdepB_seg9"] = EdepB_seg[9];
+	dgtz["Eend_seg0"] = Eend_seg[0];dgtz["Eend_seg1"] = Eend_seg[1];dgtz["Eend_seg2"] = Eend_seg[2];dgtz["Eend_seg3"] = Eend_seg[3];dgtz["Eend_seg4"] = Eend_seg[4];dgtz["Eend_seg5"] = Eend_seg[5];dgtz["Eend_seg6"] = Eend_seg[6];dgtz["Eend_seg7"] = Eend_seg[7];dgtz["Eend_seg8"] = Eend_seg[8];dgtz["Eend_seg9"] = Eend_seg[9];
 	
 	return dgtz;
 }
