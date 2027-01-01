@@ -11,7 +11,7 @@ sub solid_lmu_gem_virtualplane
     # Reuse regular GEM flux IDs. Do not load both sets simultaneously.
     for my $i (0 .. $#module_z) {
         my $n = $i + 1;
-        my $id = $i + 2;
+        my $id = $i + 21;
         my $z = sprintf('%.2f', $module_z[$i] - $offset);
         my %detector = init_det();
         $detector{"name"}        = "solid_lmu_gem_virt_$n";
