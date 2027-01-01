@@ -23,7 +23,7 @@ solid_gemc solid.gcard -FILTER_HITS=1 -BEAM_P="e-,10.6*GeV,0*deg,0*deg" -SPREAD_
 #convert evio to root
 #need more option for banks other than flux
 # which  evio2root
-evio2root -INPUTF=out.evio -B="/solid_gemc/prototype/ec_pro/HallC2026/geometry/cc_pro   /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_ec  /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_lmu_gem /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_spd /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_solid_urwell /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_urgroove" -R="flux" | cat >> out.log
+evio2root -INPUTF=out.evio -B="/solid_gemc/prototype/ec_pro/HallC2026/geometry/cc_pro   /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_ec  /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_lmu_gem /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_spd /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_urwell /solid_gemc/prototype/ec_pro/HallC2026/geometry/solid_urgroove" -R="flux" | cat >> out.log
 
 # cp /solid_gemc/analysis/SoLIDFileReduce.C ./
 # root -b -q 'SoLIDFileReduce.C+("SIDIS","out.root","2")'
