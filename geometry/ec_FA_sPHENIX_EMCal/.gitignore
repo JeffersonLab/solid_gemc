@@ -1,0 +1,12 @@
+# sPHENIX inputs: fetched, not redistributed (see readme.md)
+sphenix_ref/
+__pycache__/
+# quick-look plots written by layout_study.py (regenerable, not shown in the docs)
+layout/*/*_front.png
+layout/*/*_views.png
+# All GEMC files of solid_sphenix_emcal, fibers and fiber dumps included, are tracked: every file that a simulation or
+# its analysis uses stays on record and is explained in simulation.md, section 9 (user, 2026-12-21).
+# 3D models, exports and the viewer (regenerate: readme.md). 3D/layout_pvdis_3d.html (built, 0.6 MB) is tracked
+3D/*.wrl
+3D/*.glb
+3D/model-viewer-*.js

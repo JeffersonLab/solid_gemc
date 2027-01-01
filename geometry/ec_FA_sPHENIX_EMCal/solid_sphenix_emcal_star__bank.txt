@@ -1,0 +1,10 @@
+    solid_star_fecal  |              bankid  |                          solid_star_fecal bank ID  |  350   |                  Di  
+    solid_star_fecal  |                edep  |energy deposited in the scintillator of the tower, MeV  |    1   |                  Dd  
+    solid_star_fecal  |               edepB  |Birks-quenched edep (kB = star_fecal_birks_kB), MeV  |    2   |                  Dd  
+    solid_star_fecal  |                   t  |                            edep-weighted time, ns  |    3   |                  Dd  
+    solid_star_fecal  |                   x  |                      edep-weighted x (global), mm  |    4   |                  Dd  
+    solid_star_fecal  |                   y  |                      edep-weighted y (global), mm  |    5   |                  Dd  
+    solid_star_fecal  |                   z  |                      edep-weighted z (global), mm  |    6   |                  Dd  
+    solid_star_fecal  |              nsteps  |                        number of steps in the hit  |    7   |                  Di  
+    solid_star_fecal  |                  id  |                            1000*module + 10*tower  |   98   |                  Di  
+    solid_star_fecal  |                hitn  |                                        hit number  |   99   |                  Di  

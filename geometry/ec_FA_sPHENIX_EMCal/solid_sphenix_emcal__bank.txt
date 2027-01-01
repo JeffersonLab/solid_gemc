@@ -1,0 +1,10 @@
+ solid_sphenix_emcal  |              bankid  |                       solid_sphenix_emcal bank ID  |  340   |                  Di  
+ solid_sphenix_emcal  |                edep  |energy deposited in the fiber cores of the tower, MeV  |    1   |                  Dd  
+ solid_sphenix_emcal  |               edepB  |Birks-quenched edep (kB = sphenix_emcal_birks_kB), MeV  |    2   |                  Dd  
+ solid_sphenix_emcal  |                   t  |                            edep-weighted time, ns  |    3   |                  Dd  
+ solid_sphenix_emcal  |                   x  |                      edep-weighted x (global), mm  |    4   |                  Dd  
+ solid_sphenix_emcal  |                   y  |                      edep-weighted y (global), mm  |    5   |                  Dd  
+ solid_sphenix_emcal  |                   z  |                      edep-weighted z (global), mm  |    6   |                  Dd  
+ solid_sphenix_emcal  |              nsteps  |                        number of steps in the hit  |    7   |                  Di  
+ solid_sphenix_emcal  |                  id  |                   10000*sector + 10*block + tower  |   98   |                  Di  
+ solid_sphenix_emcal  |                hitn  |                                        hit number  |   99   |                  Di  
