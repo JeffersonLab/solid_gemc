@@ -1,0 +1,21 @@
+# Configuration file for solid_sphenix_emcal (sPHENIX EMCal blocks as the SoLID FA EC)
+
+# Detector name and variation
+detector_name: solid_sphenix_emcal
+variation:     sector
+
+# Factory can be MYQL or TEXT
+factory:       TEXT
+
+# run ranges and variation will apply to geometry, materials and parameters
+rmin:       1
+rmax:       10000
+
+# MYSQL server and databse if MYSQL factory is selected
+dbhost: localhost
+
+# Comments/Description
+comment:       sPHENIX EMCal sectors (box + 96 blocks with fibers) as the SoLID forward-angle EC
+
+# Verbosity controls the perl script output
+verbosity: 1

@@ -1,0 +1,149 @@
+star_fecal_birks_kB      | 0.126                    | counts | Birks kB in mm/MeV (polystyrene, Geant3 BIRK2 0.013 g/cm2/MeV as STAR); as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+star_fecal_time_min      | 0                        | ns     | start of the per-step time window in the hit process; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+star_fecal_time_max      | 100                      | ns     | end of the per-step time window in the hit process; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+tower_dx                 | 5.542                    | cm     | tower face (STAR WcalGeo1 DX); as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+tower_pitch              | 5.572                    | cm     | tower pitch = face + clearance 0.03; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+n_layer                  | 66                       | counts | scintillator layers (65 lead plates); as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+dz_scint                 | 0.4                      | cm     | scintillator tile; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+dz_paper                 | 0.012                    | cm     | paper sheet, one on each side of a tile; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+dz_lead                  | 0.15                     | cm     | lead plate; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+dz_steel                 | 0.1                      | cm     | steel plate at each stack end; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+dz_plastic               | 0.5                      | cm     | plastic plate at each stack end; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+dz_stack                 | 37.734                   | cm     | sensitive stack; as ec_LA_STAR_FECal | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+z_front                  | 439.182                  | cm     | tower box front (upstream plates) = EC front plane, SIDIS position | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+dz_box                   | 38.934                   | cm     | tower box: stack + plates at both ends | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod_number0              | 1000                     | counts | module number = mod_number0 + k (k = row of the star csv); id = 1000*module + 10*tower | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+nmodule                  | 48                       | counts | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod1_x                   | 98.7089                  | cm     | corner module 1 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod1_y                   | 98.7089                  | cm     | corner module 1 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod2_x                   | 98.7089                  | cm     | corner module 2 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod2_y                   | 87.5649                  | cm     | corner module 2 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod3_x                   | 87.5649                  | cm     | corner module 3 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod3_y                   | 98.7089                  | cm     | corner module 3 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod4_x                   | 87.5649                  | cm     | corner module 4 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod4_y                   | 87.5649                  | cm     | corner module 4 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod5_x                   | 98.7089                  | cm     | corner module 5 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod5_y                   | 76.4209                  | cm     | corner module 5 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod6_x                   | 76.4209                  | cm     | corner module 6 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod6_y                   | 98.7089                  | cm     | corner module 6 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod7_x                   | 87.5649                  | cm     | corner module 7 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod7_y                   | 76.4209                  | cm     | corner module 7 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod8_x                   | 76.4209                  | cm     | corner module 8 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod8_y                   | 87.5649                  | cm     | corner module 8 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod9_x                   | 98.7089                  | cm     | corner module 9 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod9_y                   | 65.2769                  | cm     | corner module 9 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod10_x                  | 65.2769                  | cm     | corner module 10 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod10_y                  | 98.7089                  | cm     | corner module 10 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod11_x                  | 87.5649                  | cm     | corner module 11 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod11_y                  | 65.2769                  | cm     | corner module 11 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod12_x                  | 65.2769                  | cm     | corner module 12 centre x (corner 0) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod12_y                  | 87.5649                  | cm     | corner module 12 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod13_x                  | -98.7089                 | cm     | corner module 13 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod13_y                  | 98.7089                  | cm     | corner module 13 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod14_x                  | -87.5649                 | cm     | corner module 14 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod14_y                  | 98.7089                  | cm     | corner module 14 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod15_x                  | -98.7089                 | cm     | corner module 15 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod15_y                  | 87.5649                  | cm     | corner module 15 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod16_x                  | -87.5649                 | cm     | corner module 16 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod16_y                  | 87.5649                  | cm     | corner module 16 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod17_x                  | -76.4209                 | cm     | corner module 17 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod17_y                  | 98.7089                  | cm     | corner module 17 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod18_x                  | -98.7089                 | cm     | corner module 18 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod18_y                  | 76.4209                  | cm     | corner module 18 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod19_x                  | -76.4209                 | cm     | corner module 19 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod19_y                  | 87.5649                  | cm     | corner module 19 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod20_x                  | -87.5649                 | cm     | corner module 20 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod20_y                  | 76.4209                  | cm     | corner module 20 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod21_x                  | -65.2769                 | cm     | corner module 21 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod21_y                  | 98.7089                  | cm     | corner module 21 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod22_x                  | -98.7089                 | cm     | corner module 22 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod22_y                  | 65.2769                  | cm     | corner module 22 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod23_x                  | -65.2769                 | cm     | corner module 23 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod23_y                  | 87.5649                  | cm     | corner module 23 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod24_x                  | -87.5649                 | cm     | corner module 24 centre x (corner 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod24_y                  | 65.2769                  | cm     | corner module 24 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod25_x                  | -98.7089                 | cm     | corner module 25 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod25_y                  | -98.7089                 | cm     | corner module 25 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod26_x                  | -98.7089                 | cm     | corner module 26 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod26_y                  | -87.5649                 | cm     | corner module 26 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod27_x                  | -87.5649                 | cm     | corner module 27 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod27_y                  | -98.7089                 | cm     | corner module 27 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod28_x                  | -87.5649                 | cm     | corner module 28 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod28_y                  | -87.5649                 | cm     | corner module 28 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod29_x                  | -98.7089                 | cm     | corner module 29 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod29_y                  | -76.4209                 | cm     | corner module 29 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod30_x                  | -76.4209                 | cm     | corner module 30 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod30_y                  | -98.7089                 | cm     | corner module 30 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod31_x                  | -87.5649                 | cm     | corner module 31 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod31_y                  | -76.4209                 | cm     | corner module 31 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod32_x                  | -76.4209                 | cm     | corner module 32 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod32_y                  | -87.5649                 | cm     | corner module 32 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod33_x                  | -98.7089                 | cm     | corner module 33 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod33_y                  | -65.2769                 | cm     | corner module 33 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod34_x                  | -65.2769                 | cm     | corner module 34 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod34_y                  | -98.7089                 | cm     | corner module 34 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod35_x                  | -87.5649                 | cm     | corner module 35 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod35_y                  | -65.2769                 | cm     | corner module 35 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod36_x                  | -65.2769                 | cm     | corner module 36 centre x (corner 2) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod36_y                  | -87.5649                 | cm     | corner module 36 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod37_x                  | 98.7089                  | cm     | corner module 37 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod37_y                  | -98.7089                 | cm     | corner module 37 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod38_x                  | 87.5649                  | cm     | corner module 38 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod38_y                  | -98.7089                 | cm     | corner module 38 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod39_x                  | 98.7089                  | cm     | corner module 39 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod39_y                  | -87.5649                 | cm     | corner module 39 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod40_x                  | 87.5649                  | cm     | corner module 40 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod40_y                  | -87.5649                 | cm     | corner module 40 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod41_x                  | 76.4209                  | cm     | corner module 41 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod41_y                  | -98.7089                 | cm     | corner module 41 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod42_x                  | 98.7089                  | cm     | corner module 42 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod42_y                  | -76.4209                 | cm     | corner module 42 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod43_x                  | 76.4209                  | cm     | corner module 43 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod43_y                  | -87.5649                 | cm     | corner module 43 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod44_x                  | 87.5649                  | cm     | corner module 44 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod44_y                  | -76.4209                 | cm     | corner module 44 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod45_x                  | 65.2769                  | cm     | corner module 45 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod45_y                  | -98.7089                 | cm     | corner module 45 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod46_x                  | 98.7089                  | cm     | corner module 46 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod46_y                  | -65.2769                 | cm     | corner module 46 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod47_x                  | 65.2769                  | cm     | corner module 47 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod47_y                  | -87.5649                 | cm     | corner module 47 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod48_x                  | 87.5649                  | cm     | corner module 48 centre x (corner 3) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mod48_y                  | -65.2769                 | cm     | corner module 48 centre y | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+ncomp                    | 8                        | counts | mother components (air boxes; the mother is their union, placed at component 1) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mother_x                 | 93.1369                  | cm     | mother placement in root = component 1 centre | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mother_y                 | 81.9929                  | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mother_z                 | 458.649                  | cm     | mother placement in root (z centre of the tower boxes, SIDIS position) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+mother_dz                | 19.567                   | cm     | mother half-length in z | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp1_x                  | 93.1369                  | cm     | mother component 1 centre (lab) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp1_y                  | 81.9929                  | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp1_dx                 | 11.229                   | cm     | mother component 1 half-size | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp1_dy                 | 22.373                   | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp2_x                  | 70.8489                  | cm     | mother component 2 centre (lab) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp2_y                  | 93.1369                  | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp2_dx                 | 11.229                   | cm     | mother component 2 half-size | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp2_dy                 | 11.229                   | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp3_x                  | -81.9929                 | cm     | mother component 3 centre (lab) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp3_y                  | 93.1369                  | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp3_dx                 | 22.373                   | cm     | mother component 3 half-size | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp3_dy                 | 11.229                   | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp4_x                  | -93.1369                 | cm     | mother component 4 centre (lab) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp4_y                  | 70.8489                  | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp4_dx                 | 11.229                   | cm     | mother component 4 half-size | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp4_dy                 | 11.229                   | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp5_x                  | -93.1369                 | cm     | mother component 5 centre (lab) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp5_y                  | -81.9929                 | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp5_dx                 | 11.229                   | cm     | mother component 5 half-size | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp5_dy                 | 22.373                   | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp6_x                  | -70.8489                 | cm     | mother component 6 centre (lab) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp6_y                  | -93.1369                 | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp6_dx                 | 11.229                   | cm     | mother component 6 half-size | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp6_dy                 | 11.229                   | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp7_x                  | 81.9929                  | cm     | mother component 7 centre (lab) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp7_y                  | -93.1369                 | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp7_dx                 | 22.373                   | cm     | mother component 7 half-size | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp7_dy                 | 11.229                   | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp8_x                  | 93.1369                  | cm     | mother component 8 centre (lab) | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp8_y                  | -70.8489                 | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp8_dx                 | 11.229                   | cm     | mother component 8 half-size | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -
+comp8_dy                 | 11.229                   | cm     | - | ec_FA_sPHENIX_EMCal | - | gemc_tables.py P3back | - | - | -

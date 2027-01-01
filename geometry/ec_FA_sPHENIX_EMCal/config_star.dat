@@ -1,0 +1,21 @@
+# Configuration file for solid_sphenix_emcal_star (STAR FECal modules in the P2/P3 hole corners)
+
+# Detector name and variation
+detector_name: solid_sphenix_emcal_star
+variation:     P2back
+
+# Factory can be MYQL or TEXT
+factory:       TEXT
+
+# run ranges and variation will apply to geometry, materials and parameters
+rmin:       1
+rmax:       10000
+
+# MYSQL server and databse if MYSQL factory is selected
+dbhost: localhost
+
+# Comments/Description
+comment:       the 48 spare STAR FCS ECal modules in the hole corners of the PVDIS layouts P2/P3
+
+# Verbosity controls the perl script output
+verbosity: 1
