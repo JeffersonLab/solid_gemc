@@ -67,12 +67,14 @@ require "./solid_lmu_gem_materials.pl";
 require "./solid_lmu_gem_bank.pl";
 require "./solid_lmu_gem_hit.pl";
 require "./solid_lmu_gem_geometry.pl";
+require "./solid_lmu_gem_virtualplane.pl";
 
 # Generate TEXT definitions.
 solid_lmu_gem_materials();
 solid_lmu_gem_bank();
 solid_lmu_gem_hit();
 solid_lmu_gem_geometry();
+solid_lmu_gem_virtualplane();
 
 print "\nDone generating SoLID LMU-style GEM files.\n\n";
 
