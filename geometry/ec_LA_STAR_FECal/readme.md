@@ -26,6 +26,7 @@ Work in progress: see `PLAN.md` for the plan and decisions, and `log.md` for the
 | `config.dat`, `solid_star_fecal*.pl` | GEMC detector `solid_star_fecal` (Phase 3): driver, geometry, materials, hit, bank |
 | `gemc_tables.py` | writes `solid_star_fecal__parameters_<variation>.txt` (dimensions, module centres) |
 | `solid_star_fecal__*_<variation>.txt`, `solid_star_fecal__bank.txt` | GEMC tables made by the perl driver; variations `module` (1 module), `block3x3` (9 modules), `L2` (326 modules, baseline), `L1` (308 modules, grid) |
+| `ec_la_star_vp__geometry_Original.txt`                              | virtual plane before the EC (detector `ec_la_star_vp`, variation `Original`; written by hand): vacuum ring R 60–143 cm at z = −62.9 cm, 0.08 cm before the EC front; flux bank, id 1. It gives the true track at the EC. The GCard needs `INTEGRATEDRAW` flux. The FAEC plane has id 1 too: with both in one GCard, tell them apart by z |
 
 Simulation runs go in `study/ec_la_star/` of the workspace, never here.
 
